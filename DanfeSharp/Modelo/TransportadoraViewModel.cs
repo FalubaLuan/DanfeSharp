@@ -75,6 +75,29 @@ namespace DanfeSharp.Modelo
         /// </summary>
         public Double? PesoBruto { get; set; }
 
+        /// <summary>
+        /// Indica se há dados de transporte/volumes a apresentar (NT 2026.010, item 4.4).
+        /// Falso quando a modalidade é "9 - Sem Transporte" e nenhum dado de transportador,
+        /// veículo ou volume foi informado.
+        /// </summary>
+        public bool PossuiDadosTransporte =>
+            ModalidadeFrete != 9
+            || !String.IsNullOrWhiteSpace(RazaoSocial)
+            || !String.IsNullOrWhiteSpace(CnpjCpf)
+            || !String.IsNullOrWhiteSpace(Ie)
+            || !String.IsNullOrWhiteSpace(EnderecoLogadrouro)
+            || !String.IsNullOrWhiteSpace(Municipio)
+            || !String.IsNullOrWhiteSpace(EnderecoUf)
+            || !String.IsNullOrWhiteSpace(Placa)
+            || !String.IsNullOrWhiteSpace(VeiculoUf)
+            || !String.IsNullOrWhiteSpace(CodigoAntt)
+            || QuantidadeVolumes.HasValue
+            || !String.IsNullOrWhiteSpace(Especie)
+            || !String.IsNullOrWhiteSpace(Marca)
+            || !String.IsNullOrWhiteSpace(Numeracao)
+            || PesoBruto.HasValue
+            || PesoLiquido.HasValue;
+
         public String ModalidadeFreteString
         {
             get

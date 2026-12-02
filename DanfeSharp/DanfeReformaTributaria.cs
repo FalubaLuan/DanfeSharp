@@ -86,7 +86,9 @@ namespace DanfeSharp
             if (ViewModel.CalculoIssqn.Mostrar)
                 _Blocos.Add(new BlocoCalculoIssqnRT(ViewModel, EstiloPadrao));
 
-            _Blocos.Add(new BlocoTransportador(ViewModel, EstiloPadrao));
+            // Item 4.4: quadro exibido só quando há dados de transporte/volumes.
+            if (ViewModel.Transportadora != null && ViewModel.Transportadora.PossuiDadosTransporte)
+                _Blocos.Add(new BlocoTransportador(ViewModel, EstiloPadrao));
             _Blocos.Add(new BlocoDadosAdicionaisRT(ViewModel, CriarEstilo(tFonteCampoConteudo: 8), PdfDocument, Reforma.QrCode ?? ViewModel.QrCode));
 
             AdicionarMetadata();
